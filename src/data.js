@@ -1,0 +1,111 @@
+import DSMBC from "./assets/SertifDSMBC.webp";
+import Hology from "./assets/SertifHology7.0.webp";
+import Zentick from "./assets/Zentick-head.webp";
+import promar from "./assets/promar.webp";
+import kuls from "./assets/kulsweb.webp";
+import confirmsystem from "./assets/confirmsystem.webp";
+import coolye from "./assets/coolweb.webp";
+import absen from "./assets/absen.webp";
+import promedui from "./assets/promedui.webp";
+import hologuy from "./assets/hologuy.webp";
+import despro from "./assets/despro.webp";
+import spv from "./assets/spv.webp";
+import steg from "./assets/steg.webp";
+import crevmed from "./assets/crevmed.webp";
+
+// Ordered by relevance: engineering work first, design work last.
+export const projects = [
+  {
+    title: "Produksi Media UI Website",
+    type: "Web",
+    desc: "Junior Engineer for promedui.com, built on the WordPress CMS.",
+    stack: ["WordPress", "PHP", "HTML", "Elementor", "phpMyAdmin", "SQL"],
+    image: promedui,
+    link: "https://promedui.com/",
+  },
+  {
+    title: "Automation Design Confirmation System",
+    type: "Automation",
+    desc: "Confirmation system integrated with Google Spreadsheet and the LINE Messaging API.",
+    stack: ["Google Sheets", "LINE Messaging API", "Vercel"],
+    image: confirmsystem,
+    link: "https://confirm-request.vercel.app/",
+  },
+  {
+    title: "Prorientation 2026 Attendance System",
+    type: "Automation",
+    desc: "Attendance system that reads and writes to Google Spreadsheet.",
+    stack: ["Google Sheets", "Vercel"],
+    image: absen,
+    link: "https://absensi-panitia.vercel.app/",
+  },
+  {
+    title: "COOLYEAH UI 2026 Website",
+    type: "Web",
+    desc: "Official website for COOLYEAH UI 2026.",
+    stack: ["React", "Tailwind CSS", "HTML"],
+    image: coolye,
+    link: "https://coolyeahui-2026.vercel.app/",
+  },
+  {
+    title: "Kuls Studio Website",
+    type: "Web",
+    desc: "Mid-term project for the Gamification course.",
+    stack: ["React", "Tailwind CSS"],
+    image: kuls,
+    link: "https://betterremake.vercel.app/peminatan/kuls",
+  },
+  {
+    title: "Zentick",
+    type: "UI/UX",
+    desc: "Interactive website for refreshing your mind. UI/UX course final project.",
+    stack: ["Figma"],
+    image: Zentick,
+    link: "https://drive.google.com/file/d/1unKgzk0OHYkNKaHNa2CFFPrO9B1DURQO/view?usp=drive_link",
+  },
+  {
+    title: "Promates Market 2025",
+    type: "Product design",
+    desc: "Feeds for social media and product design.",
+    stack: ["Figma", "Adobe Illustrator"],
+    image: promar,
+    link: "https://www.instagram.com/promates.market/",
+  },
+];
+
+// Newest first.
+export const events = [
+  { name: "Prorientation 2026", role: "Supervising Manager", year: "2026", image: spv },
+  { name: "COOLYEAH UI 2026", role: "Creative Media Manager", year: "2026", image: crevmed },
+  { name: "Musikal Aku, Kau, dan Musik", role: "Volunteer Staff", year: "2026", image: steg },
+  { name: "Promates Market 2025", role: "Product Design Division Staff", year: "2025", image: despro },
+  { name: "HOLOGY 7.0", role: "Volunteer Staff", year: "2024", image: hologuy },
+];
+
+export const certificates = [
+  { title: "Data Science Mini Bootcamp", issuer: "BCC FILKOM UB", date: "2024", image: DSMBC },
+  { title: "Volunteer HOLOGY 7.0", issuer: "FILKOM UB", date: "2024", image: Hology },
+];
+
+// DQLab courses, verifiable through DQLab's public certificate check.
+const dqlab = (id) => `https://academy.dqlab.id/Certificate_check/result/${id}`;
+export const courses = [
+  { title: "Python for Data Professional Beginner, Part 2", date: "Nov 2026", link: dqlab("DQLABINTP1JTPMHS") },
+  { title: "Python for Data Professional Beginner, Part 1", date: "Sep 2026", link: dqlab("DQLABINTP1PNHEBP") },
+  { title: "Guide to Learn Python with AI", date: "Sep 2026", link: dqlab("DQLABAI001FFARQN") },
+  { title: "Python Fundamental for Data Science", date: "May 2026", link: dqlab("DQLABINTP1HDUKBC") },
+];
+
+export const education = [
+  { year: "2025 to now", campus: "Universitas Indonesia", major: "Media Production" },
+  { year: "2024 to 2025", campus: "Universitas Brawijaya", major: "Information Systems" },
+  { year: "2022 to 2024", campus: "SMAN 1 Kota Bogor", major: "Science (MIPA)" },
+];
+
+export const tools = ["PHP", "WordPress", "React", "JavaScript", "HTML", "CSS", "Python", "Java", "Figma", "VS Code", "Antigravity"];
+
+export const contacts = {
+  email: "attar.ningrat@gmail.com",
+  linkedin: "https://www.linkedin.com/in/attarsafaningrat/",
+  instagram: "https://instagram.com/attrngrt",
+};
