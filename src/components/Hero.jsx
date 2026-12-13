@@ -1,5 +1,12 @@
 import { motion } from "framer-motion";
-import DotWord from "./DotWord";
+import Dotmark from "../framer/dotmark";
+
+// Framer's Dotmark draws the word as a dot field that moves aside under the pointer.
+const dotmarkProps = {
+  word: "portfolio",
+  fonts: { font: { fontFamily: "Bricolage Grotesque Variable", fontWeight: 800 } },
+  colors: { dots: "#141414" },
+};
 
 const Hero = ({ ready }) => {
   const fade = (delay) => ({
@@ -13,7 +20,14 @@ const Hero = ({ ready }) => {
       <h1 className="sr-only">Portfolio of Attar Safaningrat</h1>
 
       <div className="flex-1 flex items-center mb-14 md:mb-0">
-        <DotWord ready={ready} className="w-full aspect-[2.5/1] md:aspect-[3.2/1]" />
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={ready ? { opacity: 1 } : {}}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full aspect-[2.5/1] md:aspect-[3.2/1]"
+        >
+          <Dotmark {...dotmarkProps} style={{ width: "100%", height: "100%" }} />
+        </motion.div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-12 items-end">

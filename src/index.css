@@ -2,8 +2,8 @@
 
 /*
   Palette: warm paper + ink as the two cores, one signal orange accent.
-  The accent appears only at key moments: displaced hero dots, the featured
-  project folder, and link hover in the contact section.
+  The accent appears only at key moments: the featured project folder,
+  project title link hover, and link hover in the contact section.
 */
 @theme {
   --color-paper: #F1EFE9;
@@ -40,6 +40,14 @@ body {
   border-radius: 2.5rem 2.5rem 0 0;
 }
 
+/* Tailwind v4 resets buttons to the default cursor; every enabled control shows a pointer. */
+a[href], button:not(:disabled), summary, select, label[for], [role="button"] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
 section[id] {
   scroll-margin-top: 1rem;
 }
@@ -60,47 +68,18 @@ section[id] {
   html { scroll-behavior: auto; }
 }
 
-/* Folder cards: the front panel drops on hover/focus to show more of the project image.
-   Touch screens have no hover, so they start halfway open. */
-.folder-panel {
-  height: 64%;
-  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+/* GlassFolder's front pocket is a frosted panel by default. Seven of them would
+   break the 1-2 glass element cap (anti-slop R-10), so the pocket becomes a
+   solid sheet in the colour each folder sets in --gf-front (see Projects.jsx). */
+.glass-folder [style*="backdrop-filter"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: var(--gf-front) !important;
 }
-.folder:hover .folder-panel,
-.folder:focus-visible .folder-panel {
-  height: 50%;
-}
-.folder-img {
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.folder:hover .folder-img,
-.folder:focus-visible .folder-img {
-  transform: scale(1.06);
-}
-.folder-desc {
-  display: grid;
-  grid-template-rows: 1fr;
-  transition: grid-template-rows 0.45s ease, opacity 0.3s ease;
-}
-.folder:hover .folder-desc,
-.folder:focus-visible .folder-desc {
-  grid-template-rows: 0fr;
-  opacity: 0;
-}
-/* On hover the big number steps back so the title and stack keep their room */
-.folder-num {
-  display: inline-block;
-  transform-origin: left top;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.folder:hover .folder-num,
-.folder:focus-visible .folder-num {
-  transform: scale(0.55);
-}
-@media (hover: none) {
-  .folder-panel { height: 52%; }
-  .folder-desc { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .folder-panel, .folder-img, .folder-desc { transition: none; }
+/* The component's own focus ring is ink-coloured and disappears on the dark
+   section, so keyboard focus gets the site's accent outline instead. */
+.glass-folder:has([role="button"]:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 1.25rem;
 }
