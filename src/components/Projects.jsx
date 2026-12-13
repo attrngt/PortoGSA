@@ -1,114 +1,24 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import Folder from "./Folder";
+import LoopBand from "./LoopBand";
+import { TechLogo } from "./TechStack";
 import { projectCategories, projects } from "../data";
 
 /*
-  Projects: featured work first (projects with featured: true in data.js),
-  then "More", the archive. One folder per category; up to three paper
-  sheets stand in it with the project title and its first two tools, all the
-  same size and lined up, and the whole folder links to the category's page.
+  Projects: featured work first (featured: true in data.js), the
+  "code ✦ solve ✦ build" loop, then "More": one React Bits Folder per
+  category, the same component as the certificates but in its glass variant.
+  Opening a folder spreads paper sheets with each project's title and first
+  two tools; a sheet, or the link under the folder, opens the category page.
 
-  Glass (anti-slop R-10, purpose-gate): Attar asked for frosted pockets, a
-  deliberate override of the 1-2 element cap. The blur lets the sheets show
-  through the pocket, so the folder reads as "full of work" before it is
-  opened. It is used on these folders only, nowhere else.
+  Glass (anti-slop R-10, purpose-gate): Attar asked for glass folders, a
+  deliberate override of the 1-2 element cap. It is used on these folders only.
 */
 const EASE = [0.22, 1, 0.36, 1];
-
-// Sheet columns, in % of the folder width, for 1, 2 or 3 sheets.
-const columns = { 1: [36], 2: [20, 52], 3: [6, 36, 66] };
-
-const hexToRgb = (hex) => {
-  const n = parseInt(hex.replace("#", ""), 16);
-  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
-};
-
-const ArchiveFolder = ({ category, items }) => {
-  const shown = items.slice(0, 3);
-  const lefts = columns[shown.length];
-  return (
-    <Link
-      to={`/projects/${category.id}`}
-      className="archive group block rounded-[1.75rem]"
-      aria-label={`${category.label}: ${items.length} ${items.length === 1 ? "project" : "projects"}. Open the folder.`}
-      style={{ "--folder-rgb": hexToRgb(category.color), color: category.ink }}
-    >
-      <div className="archive-box relative aspect-[1/0.8]" aria-hidden="true">
-        {/* Back panel */}
-        <div className="absolute inset-x-[4%] top-[14%] bottom-[8%] rounded-[1.5rem]" style={{ background: category.color }} />
-
-        {/* Paper sheets: title and the first two tools */}
-        {shown.map((p, i) => (
-          <div
-            key={p.title}
-            className="archive-sheet absolute top-[5%] w-[28%] h-[62%] z-[1] rounded-lg bg-[#FBFAF7] text-ink p-[2.4cqw] flex flex-col shadow-[0_6px_16px_-8px_rgba(0,0,0,0.45)]"
-            style={{ left: `${lefts[i]}%`, "--i": i }}
-          >
-            <p className="font-display font-semibold leading-[1.1] tracking-tight text-[3.6cqw] line-clamp-4">{p.title}</p>
-            <ul className="mt-[1.8cqw] flex flex-wrap gap-[1cqw]">
-              {p.stack.slice(0, 2).map((s) => (
-                <li key={s} className="text-[2.5cqw] leading-none font-medium text-mute border border-ink/15 rounded-full px-[1.4cqw] py-[0.9cqw] whitespace-nowrap max-w-full overflow-hidden text-ellipsis">
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-
-        {/* Frosted pocket */}
-        <div className="archive-pocket absolute inset-x-0 top-[44%] bottom-0 z-[3] rounded-[1.5rem] flex items-end justify-between gap-4 p-6 md:p-7">
-          <div>
-            <p className="text-sm font-semibold opacity-80">
-              {items.length} {items.length === 1 ? "project" : "projects"}
-            </p>
-            <p className="font-display text-3xl md:text-4xl font-semibold tracking-tight leading-none mt-1.5">{category.label}</p>
-          </div>
-          <svg className="archive-arrow shrink-0 mb-1" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-            <path d="M4 12h15M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-      </div>
-    </Link>
-  );
-};
-
-// A featured project: the screenshot large, then type, title, summary and tools.
-const FeaturedCard = ({ project, index }) => (
-  <a href={project.link} target="_blank" rel="noopener noreferrer" className="featured group block">
-    <div className="overflow-hidden rounded-[1.5rem] bg-paper-2 aspect-[16/10]">
-      <img
-        src={project.image}
-        alt=""
-        loading="lazy"
-        width="1600"
-        height="1000"
-        className="featured-img w-full h-full object-cover object-top"
-      />
-    </div>
-    <div className="mt-6 flex items-start justify-between gap-6">
-      <div>
-        <p className="text-sm text-mute-dark">
-          {String(index + 1).padStart(2, "0")} · {project.type}
-        </p>
-        <h4 className="font-display text-3xl md:text-4xl font-semibold tracking-tight leading-[1.05] mt-2">{project.title}</h4>
-        <p className="text-mute-dark mt-3 max-w-md leading-relaxed">{project.desc}</p>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {project.stack.map((s) => (
-            <li key={s} className="text-xs font-medium text-paper/80 border border-paper/20 rounded-full px-3 py-1.5">
-              {s}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <span className="featured-arrow shrink-0 mt-7 grid place-items-center w-12 h-12 rounded-full border border-paper/25">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <span className="sr-only">Open {project.title} in a new tab</span>
-      </span>
-    </div>
-  </a>
-);
+const MAX_PER_FOLDER = 6;
+const narrowQuery = "(max-width: 639px)";
 
 const rise = (i = 0) => ({
   initial: { opacity: 0, y: 30 },
@@ -117,22 +27,55 @@ const rise = (i = 0) => ({
   transition: { duration: 0.6, delay: i * 0.08, ease: EASE },
 });
 
+// A project on a folder page: title and the first two tools. Sized to the page (cqw).
+const Sheet = ({ p }) => (
+  <div className="h-full flex flex-col p-[9%] text-left text-ink [container-type:inline-size]">
+    <p className="text-[8cqw] font-semibold text-mute">{p.type}</p>
+    <p className="mt-[4cqw] font-display text-[11cqw] font-semibold leading-[1.1] tracking-tight">{p.title}</p>
+    <ul className="mt-auto flex flex-col gap-[3cqw]">
+      {p.stack.slice(0, 2).map((s) => (
+        <li key={s} className="flex items-center gap-[3cqw] text-[8cqw] font-medium text-ink/75">
+          <TechLogo name={s} size="1.1em" />
+          {s}
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
+// A featured project: a small screenshot beside its details, the whole card links out.
+const FeaturedCard = ({ project }) => (
+  <a href={project.link} target="_blank" rel="noopener noreferrer" className="featured group grid grid-cols-[40%_1fr] gap-5 items-center rounded-2xl border border-paper/12 p-3 pr-5 hover:border-paper/30 transition-colors">
+    <div className="overflow-hidden rounded-xl bg-paper-2 aspect-[4/3]">
+      <img src={project.image} alt="" loading="lazy" width="1600" height="1000" className="featured-img w-full h-full object-cover object-top" />
+    </div>
+    <div className="min-w-0">
+      <p className="text-xs text-mute-dark">{project.type}</p>
+      <h4 className="font-display text-xl md:text-2xl font-semibold tracking-tight leading-tight mt-1">{project.title}</h4>
+      <p className="text-sm text-mute-dark mt-2 leading-relaxed line-clamp-2">{project.desc}</p>
+      <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold">
+        Open project
+        <svg className="featured-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="sr-only">: {project.title} (opens in a new tab)</span>
+      </p>
+    </div>
+  </a>
+);
+
 const Projects = () => {
+  const navigate = useNavigate();
+  const [narrow] = useState(() => typeof window !== "undefined" && window.matchMedia(narrowQuery).matches);
   const folders = projectCategories
     .map((c) => ({ category: c, items: projects.filter((p) => p.category === c.id) }))
     .filter((f) => f.items.length);
   const featured = projects.filter((p) => p.featured);
 
   return (
-    <section id="projects" className="sheet bg-ink text-paper px-5 md:px-10 pt-24 md:pt-32 pb-32 md:pb-40">
+    <section id="projects" className="sheet bg-ink text-paper px-5 md:px-10 pt-24 md:pt-32 pb-32 md:pb-40 overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="grid gap-6 md:grid-cols-12 items-end mb-14 md:mb-20"
-        >
+        <motion.div {...rise()} className="grid gap-6 md:grid-cols-12 items-end mb-12 md:mb-16">
           <h2 className="md:col-span-8 font-display text-5xl md:text-8xl font-semibold tracking-tight leading-[0.95]">
             Projects<span className="text-mute-dark text-3xl md:text-5xl align-top ml-2">{String(projects.length).padStart(2, "0")}</span>
           </h2>
@@ -143,26 +86,58 @@ const Projects = () => {
 
         {featured.length > 0 && (
           <>
-            <h3 className="font-display text-2xl md:text-3xl font-semibold tracking-tight mb-8">Featured projects</h3>
-            <ul className="grid gap-x-10 gap-y-16 md:grid-cols-2 mb-24 md:mb-32">
+            <h3 className="text-sm font-semibold text-mute-dark mb-5">Featured projects</h3>
+            <ul className="grid gap-4 lg:grid-cols-2">
               {featured.map((p, i) => (
                 <motion.li key={p.title} {...rise(i % 2)}>
-                  <FeaturedCard project={p} index={i} />
+                  <FeaturedCard project={p} />
                 </motion.li>
               ))}
             </ul>
-            <div className="flex items-baseline justify-between gap-6 border-t border-paper/15 pt-8 mb-10 md:mb-12">
-              <h3 className="font-display text-2xl md:text-3xl font-semibold tracking-tight">More</h3>
-              <p className="text-mute-dark text-sm md:text-base">Every project, sorted by kind of work.</p>
-            </div>
           </>
         )}
+      </div>
 
-        <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {folders.map((f, i) => (
-            <motion.li key={f.category.id} {...rise(i % 3)}>
-              <ArchiveFolder category={f.category} items={f.items} />
-            </motion.li>
+      <LoopBand className="my-14 md:my-20 -mx-5 md:-mx-10 text-paper" curve={160} size={72} />
+
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-6">
+          <h3 className="font-display text-2xl md:text-3xl font-semibold tracking-tight">More</h3>
+          <p className="text-mute-dark text-sm">Open a folder, then pick a project to see its page.</p>
+        </div>
+
+        <ul className="grid gap-x-6 gap-y-16 sm:grid-cols-2 md:grid-cols-3 pt-10">
+          {folders.map(({ category, items }) => (
+            <li key={category.id} className="relative flex flex-col items-center text-center hover:z-10 focus-within:z-10">
+              <Folder
+                label={category.label}
+                items={items.slice(0, MAX_PER_FOLDER).map((p) => ({ title: p.title, content: <Sheet p={p} /> }))}
+                variant="glass"
+                theme="dark"
+                color={category.color}
+                paperColor="#FBFAF7"
+                tabPosition="left"
+                layout="spread"
+                zoomOnClick={false}
+                onItemClick={() => navigate(`/projects/${category.id}`)}
+                draggable={false}
+                tilt={0.3}
+                bounce={0.25}
+                size={narrow ? 0.7 : 1}
+              />
+              <Link
+                to={`/projects/${category.id}`}
+                className="archive mt-4 inline-flex items-center gap-2 font-semibold underline underline-offset-4 decoration-1 hover:decoration-2"
+              >
+                {category.label}
+                <svg className="archive-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M4 12h15M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+              <p className="text-sm text-mute-dark">
+                {items.length} {items.length === 1 ? "project" : "projects"}
+              </p>
+            </li>
           ))}
         </ul>
       </div>

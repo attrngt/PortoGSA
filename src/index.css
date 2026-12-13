@@ -62,24 +62,7 @@ section[id] {
   html { scroll-behavior: auto; }
 }
 
-/* Project archive folders (Projects.jsx). Paper sheets stand in the folder,
-   all the same size and lined up, and rise together on hover or keyboard
-   focus. The pocket is frosted on purpose, see the note in Projects.jsx. */
-.archive-box { container-type: inline-size; }
-.archive-sheet {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--i, 0) * 40ms);
-}
-.archive:hover .archive-sheet,
-.archive:focus-visible .archive-sheet {
-  transform: translateY(-12%);
-}
-.archive-pocket {
-  background: rgba(var(--folder-rgb), 0.66);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 24px 40px -24px rgba(0, 0, 0, 0.6);
-}
+/* Project folder links (Projects.jsx): the arrow nudges on hover/focus. */
 .archive-arrow {
   transition: transform 0.3s ease;
 }
@@ -87,13 +70,17 @@ section[id] {
 .archive:focus-visible .archive-arrow {
   transform: translateX(4px);
 }
-/* Featured projects: the screenshot eases in a little, the arrow fills. */
+/* Featured projects: the screenshot eases in a little, the arrow nudges. */
 .featured-img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 .featured:hover .featured-img,
 .featured:focus-visible .featured-img { transform: scale(1.03); }
-.featured-arrow { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+.featured-arrow { transition: transform 0.3s ease; }
 .featured:hover .featured-arrow,
-.featured:focus-visible .featured-arrow { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-ink); }
+.featured:focus-visible .featured-arrow { transform: translate(2px, -2px); }
 @media (prefers-reduced-motion: reduce) {
-  .archive-sheet, .archive-arrow, .featured-img, .featured-arrow { transition: none; }
+  .archive-arrow, .featured-img, .featured-arrow { transition: none; }
 }
+
+/* CurvedLoop ships as a full-screen demo; here it is a band. */
+.loop-band .curved-loop-jacket { min-height: 0; }
+.loop-band .curved-loop-svg { text-transform: lowercase; }

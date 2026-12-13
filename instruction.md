@@ -9,7 +9,7 @@ Semua isi situs diatur di `src/data.js`. Kamu tidak perlu mengubah komponen apa 
 
 # Bagian A: Proyek
 
-Bagian Projects punya dua lapis. Di atas ada **Featured projects**: proyek pilihan yang tampil besar dengan screenshot (lihat A4). Di bawahnya, setelah tulisan "More", tiap kategori tampil sebagai satu folder arsip. Maksimal 3 proyek pertama mengintip dari atas folder sebagai kertas file berisi judul dan 1-2 tech stack pertama. Kalau folder diklik, pengunjung pindah ke halaman `/projects/<id kategori>` yang menampilkan semua proyek di kategori itu.
+Bagian Projects punya tiga lapis. Di atas ada **Featured projects**: proyek pilihan dalam kartu kecil dengan screenshot (lihat A4). Lalu tulisan berjalan melengkung "code ✦ solve ✦ build". Di bawahnya, setelah tulisan "More", tiap kategori tampil sebagai satu folder kaca (React Bits Folder, komponen yang sama dengan sertifikat). Kalau folder dibuka, keluar kertas berisi judul dan 2 tech stack pertama dari maksimal 6 proyek pertama. Mengklik kertas atau link di bawah folder membuka halaman `/projects/<id kategori>`, yang menampilkan semua proyek di kategori itu sebagai kartu, dipisah tulisan "code ✦ solve ✦ build".
 
 ## A1. Menambah proyek
 
@@ -21,19 +21,46 @@ Tambahkan satu objek ke daftar `projects` di `src/data.js`:
   type: "Web",                          // wajib: label singkat jenis proyek
   title: "Nama Proyek",                 // wajib
   desc: "Satu atau dua kalimat tentang proyek ini.", // wajib
-  stack: ["React", "Tailwind CSS"],     // wajib: tech stack atau tools; 2 yang pertama tampil di kertas folder
+  stack: ["React", "Tailwind CSS"],     // wajib: tech stack atau tools; 2 yang pertama tampil di kertas folder (logo: lihat A5)
   image: gambarProyek,                  // wajib: screenshot proyek 16:10 (lihat A2), tampil di featured dan halaman kategori
   featured: true,                       // opsional: tampilkan di Featured projects (lihat A4)
   link: "https://...",                  // wajib: link ke proyek, Drive, Figma, atau Instagram
 },
 ```
 
-Urutan proyek di halaman kategori mengikuti urutan di daftar ini, dan 3 proyek pertama dari tiap kategori yang mengintip di folder. Jadi taruh proyek terbaik di atas. Karena kertas di folder hanya memuat 2 tech stack pertama, taruh yang paling penting di depan.
+Urutan proyek di halaman kategori mengikuti urutan di daftar ini, dan 6 proyek pertama dari tiap kategori yang masuk ke folder. Jadi taruh proyek terbaik di atas. Karena kertas di folder hanya memuat 2 tech stack pertama, taruh yang paling penting di depan.
 
-## A2. Menambah gambar proyek
+## A2. Gambar proyek
 
-1. Simpan gambar di `src/assets/`, misalnya `src/assets/proyek-baru.webp`.
-   Pakai rasio 16:10 (misalnya 1600 x 1000 px) dan format WebP supaya ringan.
+Gambar yang sama dipakai di kartu featured (dipotong 4:3) dan di kartu halaman kategori (16:10). Keduanya memotong dari **atas**, jadi bagian paling penting harus ada di atas.
+
+### Ukuran
+
+| | |
+|---|---|
+| Rasio | 16:10 |
+| Ukuran | 1600 x 1000 px (minimal 1280 x 800) |
+| Format | WebP, kualitas sekitar 80 |
+| Berat | di bawah 250 KB |
+| Area aman | taruh judul dan elemen utama di 75% bagian atas gambar, karena kartu featured memotong bagian bawah |
+
+### Apa yang dijadikan gambar
+
+- **Website**: screenshot hero atau landing page di layar desktop, tepat setelah halaman selesai dimuat. Ambil di jendela browser 1440 x 900, lalu potong ke 16:10. Sembunyikan bar alamat dan bookmark (pakai screenshot penuh halaman di DevTools: Ctrl+Shift+P lalu "Capture screenshot", atau ekstensi seperti GoFullPage, lalu crop bagian atasnya).
+- **Sistem otomasi atau form** (seperti sistem konfirmasi dan absensi): screenshot form atau halaman utamanya dengan contoh isian, bukan halaman kosong. Kalau ada data pribadi orang lain, ganti dengan data contoh atau blur dulu.
+- **Desain UI/UX** (Figma): frame layar utama yang paling mewakili, export dari Figma 2x, lalu taruh di tengah kanvas 1600 x 1000 dengan latar polos (`#E6E3DA` cocok dengan situs).
+- **Desain produk atau feed** (misalnya Promates): susun 2 sampai 3 hasil terbaik berdampingan di kanvas 1600 x 1000, atau satu foto produk yang paling jelas.
+
+### Yang sebaiknya dihindari
+
+- Mockup laptop atau HP yang membuat layarnya jadi kecil.
+- Pop-up cookie, notifikasi, atau loading yang ikut terfoto.
+- Teks tambahan di atas gambar (judul proyek sudah tampil di kartu).
+- Gambar buram hasil zoom dari screenshot kecil.
+
+### Cara memasang
+
+1. Simpan di `src/assets/`, misalnya `src/assets/proyek-baru.webp`.
 2. Import di bagian atas `src/data.js`:
    ```js
    import proyekBaru from "./assets/proyek-baru.webp";
@@ -57,13 +84,24 @@ Urutan folder mengikuti urutan di daftar ini. Kategori tanpa proyek tidak ditamp
 
 ## A4. Memilih Featured projects
 
-Tambahkan `featured: true` ke proyek yang mau ditampilkan besar di atas folder. Saat ini isinya Produksi Media UI Website (promedui.com) dan COOLYEAH UI 2026 Website.
+Tambahkan `featured: true` ke proyek yang mau ditampilkan di Featured projects, di atas folder. Saat ini isinya Produksi Media UI Website (promedui.com) dan COOLYEAH UI 2026 Website.
 
 - Untuk mengganti, hapus `featured: true` dari proyek lama dan tambahkan ke proyek baru.
 - Urutannya mengikuti urutan di daftar `projects`.
 - Paling pas 2 proyek (satu baris di layar lebar). Kalau lebih, kartunya turun ke baris berikutnya.
 - Proyek featured tetap ada di folder kategorinya, jadi tidak ada yang hilang dari arsip.
-- Kalau tidak ada proyek yang punya `featured: true`, bagian Featured dan tulisan "More" disembunyikan dan hanya folder yang tampil.
+- Kalau tidak ada proyek yang punya `featured: true`, bagian Featured tidak tampil.
+
+## A5. Logo tech stack
+
+Logo di samping nama tech stack diambil dari [Simple Icons](https://simpleicons.org) dan diatur di `src/components/TechStack.jsx`. Nama di `stack` harus sama persis dengan nama di daftar `logos`. Tech stack yang belum punya logo tetap tampil, hanya namanya saja (contohnya SQL dan Adobe Illustrator, yang memang tidak ada di Simple Icons).
+
+Untuk menambah logo, misalnya Next.js:
+
+1. Cari namanya di simpleicons.org. Nama import-nya `si` + nama tanpa spasi dan titik, huruf depan besar: `siNextdotjs`.
+2. Di `TechStack.jsx`, tambahkan ke import: `siNextdotjs,`
+3. Tambahkan ke `logos`: `"Next.js": siNextdotjs,`
+4. Tulis `"Next.js"` di `stack` proyeknya.
 
 ---
 
