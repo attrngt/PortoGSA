@@ -62,16 +62,17 @@ section[id] {
   html { scroll-behavior: auto; }
 }
 
-/* Project archive folders (Projects.jsx). Screenshots peek out of the top and
-   rise and fan a little on hover or keyboard focus. The pocket is frosted on
-   purpose, see the note in Projects.jsx. */
-.archive-card {
-  transform: translate(var(--x, 0%), var(--lift, 0%)) rotate(var(--tilt, 0deg));
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+/* Project archive folders (Projects.jsx). Paper sheets stand in the folder,
+   all the same size and lined up, and rise together on hover or keyboard
+   focus. The pocket is frosted on purpose, see the note in Projects.jsx. */
+.archive-box { container-type: inline-size; }
+.archive-sheet {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 40ms);
 }
-.archive:hover .archive-card,
-.archive:focus-visible .archive-card {
-  transform: translate(var(--x, 0%), calc(var(--lift, 0%) - 16%)) rotate(calc(var(--tilt, 0deg) * 1.5));
+.archive:hover .archive-sheet,
+.archive:focus-visible .archive-sheet {
+  transform: translateY(-12%);
 }
 .archive-pocket {
   background: rgba(var(--folder-rgb), 0.66);
@@ -86,6 +87,13 @@ section[id] {
 .archive:focus-visible .archive-arrow {
   transform: translateX(4px);
 }
+/* Featured projects: the screenshot eases in a little, the arrow fills. */
+.featured-img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.featured:hover .featured-img,
+.featured:focus-visible .featured-img { transform: scale(1.03); }
+.featured-arrow { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+.featured:hover .featured-arrow,
+.featured:focus-visible .featured-arrow { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-ink); }
 @media (prefers-reduced-motion: reduce) {
-  .archive-card, .archive-arrow { transition: none; }
+  .archive-sheet, .archive-arrow, .featured-img, .featured-arrow { transition: none; }
 }

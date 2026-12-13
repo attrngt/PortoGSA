@@ -9,7 +9,7 @@ Semua isi situs diatur di `src/data.js`. Kamu tidak perlu mengubah komponen apa 
 
 # Bagian A: Proyek
 
-Di bagian Projects, tiap kategori tampil sebagai satu folder arsip. Maksimal 3 gambar proyek pertama mengintip dari atas folder. Kalau folder diklik, pengunjung pindah ke halaman `/projects/<id kategori>` yang menampilkan semua proyek di kategori itu.
+Bagian Projects punya dua lapis. Di atas ada **Featured projects**: proyek pilihan yang tampil besar dengan screenshot (lihat A4). Di bawahnya, setelah tulisan "More", tiap kategori tampil sebagai satu folder arsip. Maksimal 3 proyek pertama mengintip dari atas folder sebagai kertas file berisi judul dan 1-2 tech stack pertama. Kalau folder diklik, pengunjung pindah ke halaman `/projects/<id kategori>` yang menampilkan semua proyek di kategori itu.
 
 ## A1. Menambah proyek
 
@@ -21,14 +21,14 @@ Tambahkan satu objek ke daftar `projects` di `src/data.js`:
   type: "Web",                          // wajib: label singkat jenis proyek
   title: "Nama Proyek",                 // wajib
   desc: "Satu atau dua kalimat tentang proyek ini.", // wajib
-  stack: ["React", "Tailwind CSS"],     // wajib: tech stack atau tools
-  image: gambarProyek,                  // wajib: screenshot proyek 16:10 (lihat A2), tampil di halaman kategori
-  thumb: thumbProyek,                   // opsional: thumbnail 4:5 (lihat A4), tampil di folder; kalau kosong, folder memakai image
+  stack: ["React", "Tailwind CSS"],     // wajib: tech stack atau tools; 2 yang pertama tampil di kertas folder
+  image: gambarProyek,                  // wajib: screenshot proyek 16:10 (lihat A2), tampil di featured dan halaman kategori
+  featured: true,                       // opsional: tampilkan di Featured projects (lihat A4)
   link: "https://...",                  // wajib: link ke proyek, Drive, Figma, atau Instagram
 },
 ```
 
-Urutan proyek di halaman kategori mengikuti urutan di daftar ini, dan 3 proyek pertama dari tiap kategori yang mengintip di folder. Jadi taruh proyek terbaik di atas.
+Urutan proyek di halaman kategori mengikuti urutan di daftar ini, dan 3 proyek pertama dari tiap kategori yang mengintip di folder. Jadi taruh proyek terbaik di atas. Karena kertas di folder hanya memuat 2 tech stack pertama, taruh yang paling penting di depan.
 
 ## A2. Menambah gambar proyek
 
@@ -55,55 +55,15 @@ Tambahkan satu objek ke `projectCategories` di `src/data.js`:
 
 Urutan folder mengikuti urutan di daftar ini. Kategori tanpa proyek tidak ditampilkan. Kalau sebuah id kategori dihapus atau diganti, link lama ke halamannya akan menampilkan pesan "This folder is empty".
 
-## A4. Membuat thumbnail proyek
+## A4. Memilih Featured projects
 
-Thumbnail adalah kartu arsip 4:5 yang mengintip dari folder. Isinya screenshot asli proyek, bukan gambar karangan, supaya perekrut melihat karya yang sebenarnya.
+Tambahkan `featured: true` ke proyek yang mau ditampilkan besar di atas folder. Saat ini isinya Produksi Media UI Website (promedui.com) dan COOLYEAH UI 2026 Website.
 
-### Spesifikasi
-
-| Bagian | Aturan |
-|---|---|
-| Ukuran | 800 x 1000 px (4:5), simpan sebagai WebP kualitas sekitar 85 |
-| Latar | Kertas `#F1EFE9`, polos, tanpa gradasi atau tekstur |
-| Margin | 44 px di semua sisi |
-| Screenshot | Lebar penuh di dalam margin (712 x 500 px), dipotong dari bagian atas halaman, sudut membulat 18 px, garis tepi 2 px warna tinta 12% |
-| Baris info | 40 px di bawah screenshot: kiri "No. 01" (urutan di kategorinya), kanan jenis proyek (misalnya "Web"). Hanken Grotesk semibold 26 px, warna `#5C5A54` |
-| Judul | Bricolage Grotesque semibold, 66 px (54 px kalau judul lebih dari 26 karakter), warna `#141414`, rata kiri |
-| Kaki | Di dasar kartu: garis tinta 2 px, lalu 2 sampai 3 tools utama, Hanken Grotesk 24 px, warna `#5C5A54` |
-| Dilarang | Em dash, huruf kapital semua dengan spasi lebar, gradasi, glow, mockup perangkat, ikon dekoratif, angka atau klaim yang tidak nyata |
-
-Thumbnail yang sudah ada di `src/assets/thumbs/` bisa dipakai sebagai contoh. Paling mudah: buka salah satunya di Figma atau Canva, ganti screenshot, nomor, jenis, judul, dan tools-nya, lalu export.
-
-### Master prompt
-
-Salin prompt di bawah ke asisten AI yang bisa membuat gambar dari foto yang kamu unggah (misalnya Claude, ChatGPT, atau Gemini). Unggah juga screenshot proyekmu dan satu thumbnail lama dari `src/assets/thumbs/` sebagai contoh gaya, lalu isi bagian dalam kurung siku.
-
-```text
-Buat thumbnail portofolio berukuran 800 x 1000 px (rasio 4:5) dengan gaya kartu arsip,
-persis mengikuti contoh thumbnail yang saya lampirkan. Pakai screenshot proyek yang saya
-lampirkan apa adanya: jangan digambar ulang, jangan ditambah elemen, dan jangan ubah isinya.
-
-Tata letak dari atas ke bawah:
-1. Latar polos warna kertas #F1EFE9, margin 44 px di semua sisi.
-2. Screenshot selebar area dalam (712 x 500 px), dipotong dari bagian atas halaman,
-   sudut membulat 18 px, garis tepi tipis 2 px warna #141414 dengan opasitas 12%.
-3. Satu baris 40 px di bawah screenshot: kiri "No. [nomor urut, misalnya 01]",
-   kanan "[jenis proyek, misalnya Web]". Font Hanken Grotesk semibold 26 px, warna #5C5A54.
-4. Judul "[judul proyek]" dengan font Bricolage Grotesque semibold 66 px
-   (54 px kalau judul lebih dari 26 karakter), warna #141414, rata kiri, maksimal 3 baris.
-5. Di dasar kartu: garis horizontal 2 px warna #141414, lalu teks
-   "[2 sampai 3 tools utama, dipisah koma]" dengan Hanken Grotesk 24 px warna #5C5A54.
-
-Jangan pakai gradasi, glow, bayangan besar, mockup laptop atau HP, ikon, stiker, em dash,
-atau teks kapital semua. Jangan menambah teks, angka, atau logo selain yang saya sebut.
-Hasilkan satu gambar PNG.
-```
-
-Setelah dapat gambarnya:
-
-1. Cek ulang: teks harus persis sama dengan yang kamu tulis dan screenshot tidak berubah. AI kadang salah mengeja, jadi perbaiki di Figma atau Canva kalau perlu.
-2. Ubah ke WebP 800 x 1000 px, lalu simpan di `src/assets/thumbs/`, misalnya `src/assets/thumbs/proyek-baru.webp`.
-3. Import di `src/data.js` (`import thumbProyekBaru from "./assets/thumbs/proyek-baru.webp";`) dan isi `thumb: thumbProyekBaru` di entri proyeknya.
+- Untuk mengganti, hapus `featured: true` dari proyek lama dan tambahkan ke proyek baru.
+- Urutannya mengikuti urutan di daftar `projects`.
+- Paling pas 2 proyek (satu baris di layar lebar). Kalau lebih, kartunya turun ke baris berikutnya.
+- Proyek featured tetap ada di folder kategorinya, jadi tidak ada yang hilang dari arsip.
+- Kalau tidak ada proyek yang punya `featured: true`, bagian Featured dan tulisan "More" disembunyikan dan hanya folder yang tampil.
 
 ---
 
