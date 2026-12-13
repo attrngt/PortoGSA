@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unframer-schema.vercel.app/schema.json",
+  "outDir": "./src/framer",
+  "components": {
+    "dotmark": "https://framer.com/m/Dotmark-KeHZq0.js@tJucaP7QZZsW6WjTP5iO",
+    "glassfolder": "https://framer.com/m/GlassFolder-2j9V1L.js@IBKgkqW4ygvdfl78K1Qg"
+  }
+}
