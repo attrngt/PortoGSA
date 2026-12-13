@@ -1,130 +1,114 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { lazy, Suspense, useState } from "react";
+import { motion } from "framer-motion";
+
+// three.js is large, so the lanyard loads in its own chunk after the first paint.
+const Lanyard = lazy(() => import("./Lanyard"));
+import cardFront from "../assets/card-front.webp";
+import cardBack from "../assets/card-back.webp";
+import lanyardBand from "../assets/lanyard-band.webp";
+import { education, tools } from "../data";
+
+const copy = {
+  EN: {
+    title: "About",
+    p1: "I'm a Media Production student at Universitas Indonesia with a strong interest in software development and the wider world of IT. I'm especially curious about human-computer interaction and creative technology: how people use digital products, and how technology can open up new ways to create.",
+    p2: "I'm eager to keep growing, strengthen my skills through hands-on projects, and learn to build things that are useful and easy to use. Right now that means working on promedui.com as a Junior Engineer at POLAR Lab.",
+    edu: "Education",
+    tools: "Tools I use",
+  },
+  ID: {
+    title: "Tentang",
+    p1: "Saya mahasiswa Produksi Media di Universitas Indonesia yang tertarik pada pengembangan software dan dunia IT. Saya paling penasaran dengan interaksi manusia dan komputer serta teknologi kreatif: bagaimana orang memakai produk digital, dan bagaimana teknologi membuka cara baru untuk berkarya.",
+    p2: "Saya ingin terus berkembang, menguatkan skill lewat proyek nyata, dan belajar membuat hal yang berguna serta mudah dipakai. Saat ini saya mengerjakan promedui.com sebagai Junior Engineer di POLAR Lab.",
+    edu: "Pendidikan",
+    tools: "Tools yang saya pakai",
+  },
+};
+
+const reveal = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+};
 
 const About = () => {
   const [lang, setLang] = useState("EN");
-
-  const content = {
-    EN: {
-      title: "About Me",
-      desc1:
-        "I am a student at Universitas Indonesia majoring in Media Production. I have a deep interest in how technology and creativity intersect, which led me to explore fields like Data Engineering, Web Development, and the Arts.",
-      desc2:
-        "I enjoy solving complex problems and turning ideas into functional, aesthetic digital products. My goal is to bridge the gap between technical data processes and creative media.",
-      eduTitle: "Education",
-    },
-    ID: {
-      title: "Tentang Saya",
-      desc1:
-        "Saya adalah mahasiswa Produksi Media di Universitas Indonesia. Saya memiliki ketertarikan mendalam pada titik temu antara teknologi dan kreativitas, yang mendorong saya untuk mengeksplorasi bidang seperti Data Engineering, Web Development, dan Seni.",
-      desc2:
-        "Saya senang memecahkan masalah kompleks dan mengubah ide menjadi produk digital yang fungsional dan estetis. Tujuan saya adalah menjembatani celah antara proses data teknis dan media kreatif.",
-      eduTitle: "Pendidikan",
-    },
-  };
-
-  const education = [
-    {
-      year: "2025 - Present",
-      campus: "Universitas Indonesia",
-      major: "Produksi Media",
-    },
-    {
-      year: "2024 - 2025",
-      campus: "Universitas Brawijaya",
-      major: "Sistem Informasi",
-    },
-    { year: "2022 - 2024", campus: "SMAN 1 Kota Bogor", major: "MIPA" },
-  ];
+  const t = copy[lang];
 
   return (
-    <section id="about" className="py-20 px-6 md:px-16 max-w-7xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* JUDUL STICKY KIRI */}
-        <div className="lg:col-span-4 lg:sticky lg:top-32 space-y-4">
-          <span className="rounded-full bg-gray-100 text-gray-600 text-sm px-4 py-1.5 inline-block font-medium">
-            01 / Profile
-          </span>
-          <AnimatePresence mode="wait">
-            <motion.h2
-              key={lang}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
-              className="text-4xl md:text-5xl font-bold tracking-tight text-[#1F1F1F]"
-            >
-              {content[lang].title}
-            </motion.h2>
-          </AnimatePresence>
-
-          {/* Language Switcher */}
-          <div className="inline-flex bg-gray-200/70 p-1 rounded-full">
-            {["ID", "EN"].map((l) => (
-              <button
-                key={l}
-                onClick={() => setLang(l)}
-                className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all ${
-                  lang === l
-                    ? "bg-white text-[#1F1F1F] shadow-xs"
-                    : "text-gray-500 hover:text-gray-900"
-                }`}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
+    <section id="about" className="sheet bg-paper-2 px-5 md:px-10 pb-32 md:pb-40">
+      <div className="max-w-6xl mx-auto grid gap-12 lg:grid-cols-12">
+        {/* The card hangs from the section's top edge. React Bits Lanyard (three.js):
+            drag to swing, click to flip. No breeze, so it comes to rest on its own. */}
+        <div
+          className="lg:col-span-5 h-[520px] md:h-[640px] -mx-5 md:mx-0"
+          role="img"
+          aria-label="ID card on a lanyard: Attar Safaningrat, Junior Engineer at POLAR Lab UI. Drag to swing it, click to flip it."
+        >
+          <Suspense fallback={null}>
+            <Lanyard
+              frontImage={cardFront}
+              backImage={cardBack}
+              strapImage={lanyardBand}
+              cardColor="#141414"
+              metal="graphite"
+              size={0.62}
+              strapLength={0.42}
+              breeze={0}
+            />
+          </Suspense>
         </div>
 
-        {/* GRID KARTU KANAN */}
-        <div className="lg:col-span-8 grid grid-cols-1 gap-6">
-          {/* Card 1: Overview */}
-          <div className="bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04),inset_0_1px_2px_rgba(255,255,255,0.95)] rounded-[24px] p-6 md:p-8">
-            <div className="mb-4">
-              <span className="rounded-full bg-gray-100 text-gray-600 text-sm px-4 py-1.5 font-medium inline-block">
-                Overview
-              </span>
-            </div>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={lang}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25 }}
-                className="space-y-4 text-gray-600 leading-relaxed text-sm md:text-base"
-              >
-                <p>{content[lang].desc1}</p>
-                <p>{content[lang].desc2}</p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Card 2: Education */}
-          <div className="bg-white/70 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgb(0,0,0,0.04),inset_0_1px_2px_rgba(255,255,255,0.95)] rounded-[24px] p-6 md:p-8">
-            <div className="mb-6">
-              <span className="rounded-full bg-gray-100 text-gray-600 text-sm px-4 py-1.5 font-medium inline-block">
-                {content[lang].eduTitle}
-              </span>
-            </div>
-            <div className="space-y-6">
-              {education.map((item, index) => (
-                <div
-                  key={index}
-                  className="pb-6 border-b border-gray-100 last:border-b-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+        <div className="lg:col-span-7 lg:pt-28">
+          <motion.div {...reveal} className="flex items-center justify-between gap-4 mb-8">
+            <h2 className="font-display text-5xl md:text-7xl font-semibold tracking-tight">{t.title}</h2>
+            <div className="inline-flex rounded-full bg-paper p-1 text-xs font-semibold" role="group" aria-label="Language">
+              {["EN", "ID"].map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLang(l)}
+                  aria-pressed={lang === l}
+                  className={`px-3.5 py-1.5 rounded-full transition ${lang === l ? "bg-ink text-paper" : "text-mute hover:text-ink"}`}
                 >
-                  <div>
-                    <h4 className="text-base font-bold text-[#1F1F1F]">
-                      {item.campus}
-                    </h4>
-                    <p className="text-sm text-gray-500 mt-0.5">{item.major}</p>
-                  </div>
-                  <span className="rounded-full bg-gray-100 text-gray-600 text-sm px-4 py-1.5 font-medium w-fit sm:self-auto">
-                    {item.year}
-                  </span>
-                </div>
+                  {l}
+                </button>
               ))}
             </div>
+          </motion.div>
+
+          <motion.div {...reveal} key={lang} className="space-y-5 text-lg md:text-xl leading-relaxed max-w-2xl" lang={lang === "ID" ? "id" : "en"}>
+            <p>{t.p1}</p>
+            <p className="text-mute">{t.p2}</p>
+          </motion.div>
+
+          <div className="mt-14 grid gap-10 md:grid-cols-2">
+            <motion.div {...reveal}>
+              <h3 className="text-sm font-semibold text-mute mb-4">{t.edu}</h3>
+              <ul className="divide-y divide-ink/10 border-y border-ink/10">
+                {education.map((e) => (
+                  <li key={e.campus} className="py-3.5">
+                    <p className="font-semibold">{e.campus}</p>
+                    <p className="text-sm text-mute">
+                      {e.major}, {e.year}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+            <motion.div {...reveal}>
+              <h3 className="text-sm font-semibold text-mute mb-4">{t.tools}</h3>
+              <p className="font-display text-2xl leading-snug tracking-tight">
+                {tools.map((tool, i) => (
+                  <span key={tool}>
+                    {tool}
+                    {i < tools.length - 1 && <span className="text-mute">, </span>}
+                  </span>
+                ))}
+              </p>
+            </motion.div>
           </div>
         </div>
       </div>

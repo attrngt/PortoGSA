@@ -1,34 +1,86 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
+/*
+  Palette: warm paper + ink as the two cores, one signal orange accent.
+  The accent appears only at key moments: the featured project folder,
+  project title link hover, and link hover in the contact section.
+*/
 @theme {
-  --font-sans: 'Inter', sans-serif;
-}
+  --color-paper: #F1EFE9;
+  --color-paper-2: #E6E3DA;
+  --color-ink: #141414;
+  --color-ink-2: #1F1F1D;
+  --color-mute: #5C5A54;      /* 6.2:1 on paper */
+  --color-mute-dark: #A8A69F; /* 7.6:1 on ink */
+  --color-accent: #E8471C;
 
-@keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-gradient-slow {
-  background-size: 250% 250%;
-  animation: gradientShift 10s ease infinite;
-}
-
-body {
-  background-color: #F5F5F5;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #1F1F1F;
+  /* Bricolage for display: its optical-size quirks suit a media x tech mix.
+     Hanken Grotesk for reading: calm and legible at small sizes. */
+  --font-display: "Bricolage Grotesque Variable", "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
+  background: var(--color-paper);
   scroll-behavior: smooth;
-  background-color: #F5F5F5;
 }
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sections stack like sheets: each one overlaps the previous with a rounded top,
+   so the page reads as one continuous pile instead of separate blocks. */
+.sheet {
+  position: relative;
+  margin-top: -2.5rem;
+  border-radius: 2.5rem 2.5rem 0 0;
+}
+
+/* Tailwind v4 resets buttons to the default cursor; every enabled control shows a pointer. */
+a[href], button:not(:disabled), summary, select, label[for], [role="button"] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+section[id] {
+  scroll-margin-top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Project folder links (Projects.jsx): the arrow nudges on hover/focus. */
+.archive-arrow {
+  transition: transform 0.3s ease;
+}
+.archive:hover .archive-arrow,
+.archive:focus-visible .archive-arrow {
+  transform: translateX(4px);
+}
+/* Featured projects: the screenshot eases in a little, the arrow nudges. */
+.featured-img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.featured:hover .featured-img,
+.featured:focus-visible .featured-img { transform: scale(1.03); }
+.featured-arrow { transition: transform 0.3s ease; }
+.featured:hover .featured-arrow,
+.featured:focus-visible .featured-arrow { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) {
+  .archive-arrow, .featured-img, .featured-arrow { transition: none; }
+}
+
+/* CurvedLoop ships as a full-screen demo; here it is a band. */
+.loop-band .curved-loop-jacket { min-height: 0; }
+.loop-band .curved-loop-svg { text-transform: lowercase; }
