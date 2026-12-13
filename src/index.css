@@ -68,18 +68,41 @@ section[id] {
   html { scroll-behavior: auto; }
 }
 
-/* GlassFolder's front pocket is a frosted panel by default. Seven of them would
-   break the 1-2 glass element cap (anti-slop R-10), so the pocket becomes a
-   solid sheet in the colour each folder sets in --gf-front (see Projects.jsx). */
-.glass-folder [style*="backdrop-filter"] {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  background: var(--gf-front) !important;
+/* Project folders (Projects.jsx). A solid paper folder, no glass: the screenshot
+   sits inside and rises out of the pocket on hover or keyboard focus, so the
+   project image becomes more visible exactly when someone shows interest.
+   Touch screens have no hover, so there the screenshot starts half raised. */
+.folder-shot {
+  transform: translate(-50%, 0) rotate(var(--tilt, -3deg)) scale(0.94);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* The component's own focus ring is ink-coloured and disappears on the dark
-   section, so keyboard focus gets the site's accent outline instead. */
-.glass-folder:has([role="button"]:focus-visible) {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
-  border-radius: 1.25rem;
+.folder:hover .folder-shot,
+.folder:focus-visible .folder-shot {
+  transform: translate(-50%, -42%) rotate(0deg) scale(1);
+}
+.folder-front {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 100%;
+}
+.folder:hover .folder-front,
+.folder:focus-visible .folder-front {
+  transform: scaleY(0.96);
+}
+.folder-arrow {
+  transition: transform 0.3s ease;
+}
+.folder:hover .folder-arrow,
+.folder:focus-visible .folder-arrow {
+  transform: translate(2px, -2px);
+}
+.folder:active .folder-front {
+  transform: scaleY(0.93);
+}
+@media (hover: none) {
+  .folder-shot {
+    transform: translate(-50%, -24%) rotate(var(--tilt, -3deg)) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folder-shot, .folder-front, .folder-arrow { transition: none; }
 }
