@@ -1,120 +1,111 @@
 import { motion } from "framer-motion";
-import { projects } from "../data";
+import { Link } from "react-router-dom";
+import { projectCategories, projects } from "../data";
 
 /*
-  Each project is a solid paper folder with its screenshot tucked inside.
-  Hover or keyboard focus lifts the screenshot out of the pocket (styles in
-  index.css), the whole card is one link to the project, and the tech stack
-  is listed under the folder.
-  Three colours: the accent for the first (featured) folder, then paper and
-  charcoal alternating, matching the page's light and dark sheets. The back
-  panel is a shade darker than the pocket so the folder reads as two layers.
+  Projects as an archive: one folder per category (categories live in data.js).
+  Up to three project screenshots peek out of the top, a frosted pocket holds
+  the count and the category name, and the whole folder links to the
+  category's page.
+
+  Glass (anti-slop R-10, purpose-gate): Attar asked for frosted pockets, a
+  deliberate override of the 1-2 element cap. The blur has a job here: it lets
+  the screenshots show through the pocket, so the folder reads as "full of
+  work" before it is opened. It is used on these folders only, nowhere else.
 */
-const tints = {
-  accent: { back: "bg-[#C93A14]", front: "bg-accent", text: "text-ink", sub: "text-ink", btn: "bg-ink text-paper" },
-  paper: { back: "bg-[#D3CFC3]", front: "bg-paper-2", text: "text-ink", sub: "text-mute", btn: "bg-ink text-paper" },
-  char: { back: "bg-[#2A2A28]", front: "bg-[#353533]", text: "text-paper", sub: "text-[#B5B3AC]", btn: "bg-paper text-ink" },
+const tilts = ["-7deg", "0deg", "7deg"];
+const spots = ["left-[6%]", "left-1/2", "right-[6%]"];
+
+const hexToRgb = (hex) => {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
 };
-const tintFor = (i) => (i === 0 ? tints.accent : i % 2 ? tints.paper : tints.char);
-const tilts = ["-3deg", "2.5deg", "-1.5deg", "3deg", "-2.5deg", "1.5deg", "-2deg"];
 
-const ArrowUpRight = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-    <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
-const Folder = ({ project, index }) => {
-  const t = tintFor(index);
-  const tools = project.stack.length;
+const ArchiveFolder = ({ category, items }) => {
+  const shown = items.slice(0, 3);
+  // With fewer than three, keep the cards balanced around the middle.
+  const slots = shown.length === 1 ? [1] : shown.length === 2 ? [0, 2] : [0, 1, 2];
   return (
-    <div className="relative aspect-[1/0.85]" aria-hidden="true">
-      {/* Back panel and its tab */}
-      <div className={`absolute left-0 top-[15%] h-[12%] w-[40%] rounded-t-[1.1rem] ${t.back}`} />
-      <div className={`absolute inset-x-0 top-[22%] bottom-0 rounded-[1.25rem] rounded-tl-none ${t.back}`} />
+    <Link
+      to={`/projects/${category.id}`}
+      className="archive group block rounded-[1.75rem]"
+      aria-label={`${category.label}: ${items.length} ${items.length === 1 ? "project" : "projects"}. Open the folder.`}
+      style={{ "--folder-rgb": hexToRgb(category.color), color: category.ink }}
+    >
+      <div className="relative aspect-[1/0.78]" aria-hidden="true">
+        {/* Back panel */}
+        <div className="absolute inset-x-[4%] top-[14%] bottom-[8%] rounded-[1.5rem]" style={{ background: category.color }} />
 
-      {/* Screenshot inside the folder */}
-      <div
-        className="folder-shot absolute left-1/2 top-[28%] w-[74%] aspect-[16/10] rounded-xl overflow-hidden bg-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,0.55)]"
-        style={{ "--tilt": tilts[index % tilts.length] }}
-      >
-        <img src={project.image} alt="" loading="lazy" width="1200" height="750" className="w-full h-full object-cover object-top" />
-      </div>
+        {/* Screenshots peeking out */}
+        {shown.map((p, i) => {
+          const slot = slots[i];
+          return (
+            <div
+              key={p.title}
+              className={`archive-card absolute top-[4%] w-[34%] aspect-[4/5] rounded-xl overflow-hidden bg-paper shadow-[0_8px_20px_-8px_rgba(0,0,0,0.5)] ${spots[slot]} ${slot === 1 ? "z-[2]" : "z-[1]"}`}
+              style={{ "--tilt": tilts[slot], "--lift": slot === 1 ? "-6%" : "0%", "--x": slot === 1 ? "-50%" : "0%" }}
+            >
+              <img src={p.image} alt="" loading="lazy" width="600" height="750" className="w-full h-full object-cover object-top" />
+            </div>
+          );
+        })}
 
-      {/* Front pocket */}
-      <div className={`folder-front absolute inset-x-0 top-[50%] bottom-0 rounded-[1.25rem] ${t.front} ${t.text} flex items-end justify-between gap-3 p-5 md:p-6`}>
-        <div>
-          <p className="font-semibold leading-tight">{project.type}</p>
-          <p className={`text-sm mt-0.5 ${t.sub}`}>
-            {tools} {tools === 1 ? "tool" : "tools"}
-          </p>
+        {/* Frosted pocket */}
+        <div className="archive-pocket absolute inset-x-0 top-[40%] bottom-0 z-[3] rounded-[1.5rem] flex items-end justify-between gap-4 p-6 md:p-7">
+          <div>
+            <p className="text-sm font-semibold opacity-80">
+              {items.length} {items.length === 1 ? "project" : "projects"}
+            </p>
+            <p className="font-display text-3xl md:text-4xl font-semibold tracking-tight leading-none mt-1.5">{category.label}</p>
+          </div>
+          <svg className="archive-arrow shrink-0 mb-1" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M4 12h15M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </div>
-        <span className={`folder-arrow grid place-items-center size-10 rounded-full shrink-0 ${t.btn}`}>
-          <ArrowUpRight />
-        </span>
       </div>
-    </div>
+    </Link>
   );
 };
 
-const Projects = () => (
-  <section id="projects" className="sheet bg-ink text-paper px-5 md:px-10 pt-24 md:pt-32 pb-32 md:pb-40">
-    <div className="max-w-7xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="grid gap-6 md:grid-cols-12 items-end mb-10 md:mb-14"
-      >
-        <h2 className="md:col-span-8 font-display text-5xl md:text-8xl font-semibold tracking-tight leading-[0.95]">
-          Projects<span className="text-mute-dark text-3xl md:text-5xl align-top ml-2">{String(projects.length).padStart(2, "0")}</span>
-        </h2>
-        <p className="md:col-span-4 text-mute-dark md:text-lg leading-relaxed">
-          Websites and automation I built, then a few design pieces. Open a folder to see the project.
-        </p>
-      </motion.div>
+const Projects = () => {
+  const folders = projectCategories
+    .map((c) => ({ category: c, items: projects.filter((p) => p.category === c.id) }))
+    .filter((f) => f.items.length);
 
-      <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p, i) => (
-          <motion.li
-            key={p.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, delay: (i % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className={i === 0 ? "sm:col-span-2" : ""}
-          >
-            <a
-              href={p.link}
-              target="_blank"
-              rel="noreferrer"
-              className={`folder group block rounded-[1.25rem] ${i === 0 ? "sm:grid sm:grid-cols-2 sm:gap-8 sm:items-end" : ""}`}
+  return (
+    <section id="projects" className="sheet bg-ink text-paper px-5 md:px-10 pt-24 md:pt-32 pb-32 md:pb-40">
+      <div className="max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="grid gap-6 md:grid-cols-12 items-end mb-14 md:mb-20"
+        >
+          <h2 className="md:col-span-8 font-display text-5xl md:text-8xl font-semibold tracking-tight leading-[0.95]">
+            Projects<span className="text-mute-dark text-3xl md:text-5xl align-top ml-2">{String(projects.length).padStart(2, "0")}</span>
+          </h2>
+          <p className="md:col-span-4 text-mute-dark md:text-lg leading-relaxed">
+            The archive, sorted by kind of work. Open a folder to see every project inside it.
+          </p>
+        </motion.div>
+
+        <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {folders.map((f, i) => (
+            <motion.li
+              key={f.category.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Folder project={p} index={i} />
-
-              <div className={i === 0 ? "mt-4 sm:mt-0 sm:pb-4" : "mt-4"}>
-                <h3
-                  className={`font-display font-semibold leading-tight tracking-tight underline decoration-paper/30 underline-offset-4 decoration-1 group-hover:decoration-accent group-hover:decoration-2 ${i === 0 ? "text-2xl md:text-4xl" : "text-xl"}`}
-                >
-                  {p.title}
-                  <span className="sr-only"> ({p.type}, opens in a new tab)</span>
-                </h3>
-                <p className="text-sm leading-snug text-mute-dark mt-1.5">{p.desc}</p>
-                <ul className="flex flex-wrap gap-1.5 mt-3" aria-label="Tech stack">
-                  {p.stack.map((s) => (
-                    <li key={s} className="text-[11px] font-medium px-2 py-0.5 rounded-md border border-paper/25">
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </a>
-          </motion.li>
-        ))}
-      </ul>
-    </div>
-  </section>
-);
+              <ArchiveFolder category={f.category} items={f.items} />
+            </motion.li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+};
 
 export default Projects;

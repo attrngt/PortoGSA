@@ -1,15 +1,71 @@
-# Panduan menambah sertifikat
+# Panduan mengisi portofolio
 
-Semua sertifikat diatur di `src/data.js`. Kamu tidak perlu mengubah komponen apa pun.
+Semua isi situs diatur di `src/data.js`. Kamu tidak perlu mengubah komponen apa pun.
+
+- [Bagian A: Proyek](#bagian-a-proyek)
+- [Bagian B: Sertifikat](#bagian-b-sertifikat)
+
+---
+
+# Bagian A: Proyek
+
+Di bagian Projects, tiap kategori tampil sebagai satu folder arsip. Maksimal 3 gambar proyek pertama mengintip dari atas folder. Kalau folder diklik, pengunjung pindah ke halaman `/projects/<id kategori>` yang menampilkan semua proyek di kategori itu.
+
+## A1. Menambah proyek
+
+Tambahkan satu objek ke daftar `projects` di `src/data.js`:
+
+```js
+{
+  category: "web",                      // wajib: id kategori (lihat A3)
+  type: "Web",                          // wajib: label singkat jenis proyek
+  title: "Nama Proyek",                 // wajib
+  desc: "Satu atau dua kalimat tentang proyek ini.", // wajib
+  stack: ["React", "Tailwind CSS"],     // wajib: tech stack atau tools
+  image: gambarProyek,                  // wajib: gambar proyek (lihat A2)
+  link: "https://...",                  // wajib: link ke proyek, Drive, Figma, atau Instagram
+},
+```
+
+Urutan proyek di halaman kategori mengikuti urutan di daftar ini, dan 3 proyek pertama dari tiap kategori yang mengintip di folder. Jadi taruh proyek terbaik di atas.
+
+## A2. Menambah gambar proyek
+
+1. Simpan gambar di `src/assets/`, misalnya `src/assets/proyek-baru.webp`.
+   Pakai rasio 16:10 (misalnya 1600 x 1000 px) dan format WebP supaya ringan.
+2. Import di bagian atas `src/data.js`:
+   ```js
+   import proyekBaru from "./assets/proyek-baru.webp";
+   ```
+3. Pakai di entri proyek: `image: proyekBaru`.
+
+## A3. Menambah kategori proyek (folder baru)
+
+Tambahkan satu objek ke `projectCategories` di `src/data.js`:
+
+```js
+{ id: "mobile", label: "Mobile Apps", color: "#3F3E3A", ink: "#F1EFE9" },
+```
+
+- `id`: kode pendek tanpa spasi, huruf kecil. Ini juga jadi alamat halamannya: `/projects/mobile`. Isian `category` di proyek harus sama persis.
+- `label`: nama yang tampil di folder dan judul halaman.
+- `color`: warna folder. Pakai warna dari palet situs: `#E8471C` (oranye, sebaiknya hanya satu folder), `#D3CFC3`, `#5C5A54`, atau `#3F3E3A`.
+- `ink`: warna teks di atas folder. Pakai `#141414` untuk folder terang dan `#F1EFE9` untuk folder gelap, supaya tetap terbaca.
+
+Urutan folder mengikuti urutan di daftar ini. Kategori tanpa proyek tidak ditampilkan. Kalau sebuah id kategori dihapus atau diganti, link lama ke halamannya akan menampilkan pesan "This folder is empty".
+
+---
+
+# Bagian B: Sertifikat
 Setiap kategori tampil sebagai satu folder di bagian Experience. Kalau sebuah sertifikat diklik, sertifikat itu terbuka di lightbox (tampilan penuh dengan latar gelap).
 
-## 1. Menambah sertifikat
+## B1. Menambah sertifikat
 
 Tambahkan satu objek ke daftar `certificates` di `src/data.js`:
 
 ```js
 {
-  category: "bootcamp",            // wajib: id kategori (lihat bagian 3)
+  category: "bootcamp",            // wajib: id kategori (lihat B3)
   title: "Data Science Mini Bootcamp", // wajib: judul sertifikat
   issuer: "BCC FILKOM UB",         // wajib: penyelenggara
   date: "2024",                    // wajib: tanggal atau tahun, ditulis bebas
@@ -29,7 +85,7 @@ Isian opsional boleh dipakai sebagian saja:
 | `image` dan `link` | Gambar sertifikat, plus tombol link di lightbox |
 | `description` | Teks detail di bawah judul pada lightbox |
 
-## 2. Menambah gambar sertifikat
+## B2. Menambah gambar sertifikat
 
 1. Simpan file gambar di `src/assets/`, misalnya `src/assets/SertifBaru.webp`.
    Format WebP atau JPG dengan lebar sekitar 1600px sudah cukup tajam dan tetap ringan.
@@ -39,7 +95,7 @@ Isian opsional boleh dipakai sebagian saja:
    ```
 3. Pakai nama itu di entri sertifikat: `image: SertifBaru`.
 
-## 3. Menambah kategori (folder baru)
+## B3. Menambah kategori sertifikat (folder baru)
 
 Tambahkan satu objek ke `certificateCategories` di `src/data.js`:
 
@@ -53,11 +109,11 @@ Tambahkan satu objek ke `certificateCategories` di `src/data.js`:
 
 Urutan folder mengikuti urutan di daftar ini. Kategori tanpa sertifikat tidak ditampilkan.
 
-## 4. Batas per folder
+## B4. Batas per folder
 
 Satu folder memuat maksimal 6 sertifikat, dan sertifikat ke-7 dan seterusnya tidak tampil. Kalau satu kategori sudah penuh, buat kategori kedua, misalnya `{ id: "dqlab-2", label: "DQLab 2", ... }`.
 
-## 5. Mengecek hasilnya
+# Mengecek hasilnya
 
 ```bash
 npm run dev

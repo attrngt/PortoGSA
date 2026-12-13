@@ -13,10 +13,26 @@ import spv from "./assets/spv.webp";
 import steg from "./assets/steg.webp";
 import crevmed from "./assets/crevmed.webp";
 
-// Ordered by relevance: engineering work first, design work last.
+/*
+  Projects, grouped into folders by category on the home page. Clicking a
+  folder opens /projects/<category id>, a page with every project in it.
+  How to add projects and categories is in instruction.md.
+
+  Categories show in the order listed; a category with no projects is hidden.
+  `color` is the folder colour, `ink` the text colour on it (keep contrast).
+*/
+export const projectCategories = [
+  { id: "web", label: "Web Development", color: "#E8471C", ink: "#141414" },
+  { id: "automation", label: "Automation", color: "#D3CFC3", ink: "#141414" },
+  { id: "design", label: "Design", color: "#5C5A54", ink: "#F1EFE9" },
+];
+
+// Same projects, images and links as the main branch. Within a category,
+// projects show in this order.
 export const projects = [
   {
     title: "Produksi Media UI Website",
+    category: "web",
     type: "Web",
     desc: "Junior Engineer for promedui.com, built on the WordPress CMS.",
     stack: ["WordPress", "PHP", "HTML", "Elementor", "phpMyAdmin", "SQL"],
@@ -25,6 +41,7 @@ export const projects = [
   },
   {
     title: "Automation Design Confirmation System",
+    category: "automation",
     type: "Automation",
     desc: "Confirmation system integrated with Google Spreadsheet and the LINE Messaging API.",
     stack: ["Google Sheets", "LINE Messaging API", "Vercel"],
@@ -33,6 +50,7 @@ export const projects = [
   },
   {
     title: "Prorientation 2026 Attendance System",
+    category: "automation",
     type: "Automation",
     desc: "Attendance system that reads and writes to Google Spreadsheet.",
     stack: ["Google Sheets", "Vercel"],
@@ -41,6 +59,7 @@ export const projects = [
   },
   {
     title: "COOLYEAH UI 2026 Website",
+    category: "web",
     type: "Web",
     desc: "Official website for COOLYEAH UI 2026.",
     stack: ["React", "Tailwind CSS", "HTML"],
@@ -49,6 +68,7 @@ export const projects = [
   },
   {
     title: "Kuls Studio Website",
+    category: "web",
     type: "Web",
     desc: "Mid-term project for the Gamification course.",
     stack: ["React", "Tailwind CSS"],
@@ -57,6 +77,7 @@ export const projects = [
   },
   {
     title: "Zentick",
+    category: "design",
     type: "UI/UX",
     desc: "Interactive website for refreshing your mind. UI/UX course final project.",
     stack: ["Figma"],
@@ -65,6 +86,7 @@ export const projects = [
   },
   {
     title: "Promates Market 2025",
+    category: "design",
     type: "Product design",
     desc: "Feeds for social media and product design.",
     stack: ["Figma", "Adobe Illustrator"],
