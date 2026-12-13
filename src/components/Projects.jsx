@@ -45,7 +45,8 @@ const ArchiveFolder = ({ category, items }) => {
               className={`archive-card absolute top-[4%] w-[34%] aspect-[4/5] rounded-xl overflow-hidden bg-paper shadow-[0_8px_20px_-8px_rgba(0,0,0,0.5)] ${spots[slot]} ${slot === 1 ? "z-[2]" : "z-[1]"}`}
               style={{ "--tilt": tilts[slot], "--lift": slot === 1 ? "-6%" : "0%", "--x": slot === 1 ? "-50%" : "0%" }}
             >
-              <img src={p.image} alt="" loading="lazy" width="600" height="750" className="w-full h-full object-cover object-top" />
+              {/* The 4:5 thumbnail when there is one, otherwise the screenshot */}
+              <img src={p.thumb || p.image} alt="" loading="lazy" width="800" height="1000" className="w-full h-full object-cover object-top" />
             </div>
           );
         })}

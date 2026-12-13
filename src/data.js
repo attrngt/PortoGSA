@@ -13,6 +13,15 @@ import spv from "./assets/spv.webp";
 import steg from "./assets/steg.webp";
 import crevmed from "./assets/crevmed.webp";
 
+// Project thumbnails (4:5, archive card style, see instruction.md A4).
+import thumbPromedui from "./assets/thumbs/promedui.webp";
+import thumbConfirm from "./assets/thumbs/confirmsystem.webp";
+import thumbAbsen from "./assets/thumbs/absen.webp";
+import thumbCoolyeah from "./assets/thumbs/coolweb.webp";
+import thumbKuls from "./assets/thumbs/kulsweb.webp";
+import thumbZentick from "./assets/thumbs/zentick.webp";
+import thumbPromar from "./assets/thumbs/promar.webp";
+
 /*
   Projects, grouped into folders by category on the home page. Clicking a
   folder opens /projects/<category id>, a page with every project in it.
@@ -37,6 +46,7 @@ export const projects = [
     desc: "Junior Engineer for promedui.com, built on the WordPress CMS.",
     stack: ["WordPress", "PHP", "HTML", "Elementor", "phpMyAdmin", "SQL"],
     image: promedui,
+    thumb: thumbPromedui,
     link: "https://promedui.com/",
   },
   {
@@ -46,6 +56,7 @@ export const projects = [
     desc: "Confirmation system integrated with Google Spreadsheet and the LINE Messaging API.",
     stack: ["Google Sheets", "LINE Messaging API", "Vercel"],
     image: confirmsystem,
+    thumb: thumbConfirm,
     link: "https://confirm-request.vercel.app/",
   },
   {
@@ -55,6 +66,7 @@ export const projects = [
     desc: "Attendance system that reads and writes to Google Spreadsheet.",
     stack: ["Google Sheets", "Vercel"],
     image: absen,
+    thumb: thumbAbsen,
     link: "https://absensi-panitia.vercel.app/",
   },
   {
@@ -64,6 +76,7 @@ export const projects = [
     desc: "Official website for COOLYEAH UI 2026.",
     stack: ["React", "Tailwind CSS", "HTML"],
     image: coolye,
+    thumb: thumbCoolyeah,
     link: "https://coolyeahui-2026.vercel.app/",
   },
   {
@@ -73,6 +86,7 @@ export const projects = [
     desc: "Mid-term project for the Gamification course.",
     stack: ["React", "Tailwind CSS"],
     image: kuls,
+    thumb: thumbKuls,
     link: "https://betterremake.vercel.app/peminatan/kuls",
   },
   {
@@ -82,6 +96,7 @@ export const projects = [
     desc: "Interactive website for refreshing your mind. UI/UX course final project.",
     stack: ["Figma"],
     image: Zentick,
+    thumb: thumbZentick,
     link: "https://drive.google.com/file/d/1unKgzk0OHYkNKaHNa2CFFPrO9B1DURQO/view?usp=drive_link",
   },
   {
@@ -91,6 +106,7 @@ export const projects = [
     desc: "Feeds for social media and product design.",
     stack: ["Figma", "Adobe Illustrator"],
     image: promar,
+    thumb: thumbPromar,
     link: "https://www.instagram.com/promates.market/",
   },
 ];
