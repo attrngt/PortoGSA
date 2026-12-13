@@ -58,12 +58,6 @@ section[id] {
   border-radius: 6px;
 }
 
-.strap {
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 3px),
-    linear-gradient(90deg, #2a2b2e, #3d3f44 50%, #2a2b2e);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }

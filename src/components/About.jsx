@@ -1,7 +1,11 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { motion } from "framer-motion";
-import IdCard from "./IdCard";
-import profile from "../assets/profile.webp";
+
+// three.js is large, so the lanyard loads in its own chunk after the first paint.
+const Lanyard = lazy(() => import("./Lanyard"));
+import cardFront from "../assets/card-front.webp";
+import cardBack from "../assets/card-back.webp";
+import lanyardBand from "../assets/lanyard-band.webp";
 import { education, tools } from "../data";
 
 const copy = {
@@ -35,9 +39,25 @@ const About = () => {
   return (
     <section id="about" className="sheet bg-paper-2 px-5 md:px-10 pb-32 md:pb-40">
       <div className="max-w-6xl mx-auto grid gap-12 lg:grid-cols-12">
-        {/* The card hangs from the section's top edge */}
-        <div className="lg:col-span-5 flex justify-center">
-          <IdCard photo={profile} />
+        {/* The card hangs from the section's top edge. React Bits Lanyard (three.js):
+            drag to swing, click to flip. No breeze, so it comes to rest on its own. */}
+        <div
+          className="lg:col-span-5 h-[520px] md:h-[640px] -mx-5 md:mx-0"
+          role="img"
+          aria-label="ID card on a lanyard: Attar Safaningrat, Junior Engineer at POLAR Lab UI. Drag to swing it, click to flip it."
+        >
+          <Suspense fallback={null}>
+            <Lanyard
+              frontImage={cardFront}
+              backImage={cardBack}
+              strapImage={lanyardBand}
+              cardColor="#141414"
+              metal="graphite"
+              size={0.62}
+              strapLength={0.42}
+              breeze={0}
+            />
+          </Suspense>
         </div>
 
         <div className="lg:col-span-7 lg:pt-28">
