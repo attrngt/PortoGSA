@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { events, certificates, courses } from "../data";
+import Certificates from "./Certificates";
+import { events } from "../data";
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -42,44 +43,7 @@ const Experience = () => (
           </ul>
         </div>
 
-        {/* Certificates */}
-        <div>
-          <h3 className="text-sm font-semibold text-mute mb-5">Certificates</h3>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {certificates.map((c) => (
-              <motion.figure {...reveal} key={c.title}>
-                <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-paper-2 border border-ink/10">
-                  <img src={c.image} alt={`Certificate: ${c.title}`} loading="lazy" width="1200" height="900" className="w-full h-full object-cover" />
-                </div>
-                <figcaption className="mt-3">
-                  <p className="font-semibold">{c.title}</p>
-                  <p className="text-sm text-mute">
-                    {c.issuer}, {c.date}
-                  </p>
-                </figcaption>
-              </motion.figure>
-            ))}
-          </div>
-
-          <h3 className="text-sm font-semibold text-mute mt-14 mb-2">Courses at DQLab</h3>
-          <ul className="border-t border-ink/15">
-            {courses.map((c) => (
-              <li key={c.title} className="border-b border-ink/15">
-                <a
-                  href={c.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-baseline justify-between gap-4 py-4"
-                >
-                  <span className="font-medium group-hover:underline underline-offset-4">{c.title}</span>
-                  <span className="text-sm text-mute whitespace-nowrap">
-                    {c.date}, <span className="underline underline-offset-4">verify</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Certificates />
       </div>
     </div>
   </section>

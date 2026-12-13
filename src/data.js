@@ -82,18 +82,35 @@ export const events = [
   { name: "HOLOGY 7.0", role: "Volunteer Staff", year: "2024", image: hologuy },
 ];
 
-export const certificates = [
-  { title: "Data Science Mini Bootcamp", issuer: "BCC FILKOM UB", date: "2024", image: DSMBC },
-  { title: "Volunteer HOLOGY 7.0", issuer: "FILKOM UB", date: "2024", image: Hology },
+/*
+  Certificates, shown as one folder per category in the Experience section.
+
+  To add a certificate: add an entry to `certificates` with a `category` id.
+  To add a category: add it to `certificateCategories`; it becomes a new folder,
+  in the order listed here. A category with no certificates is not shown.
+  A folder holds up to 6 certificates; extra ones are not shown, so split a
+  full category in two (for example "dqlab-2").
+
+  Fields: title, issuer, date, and either `image` (an imported picture of the
+  certificate, zooms in on click) or `link` (a verification page, opens on click).
+  `color` is the folder colour.
+*/
+export const certificateCategories = [
+  { id: "dqlab", label: "DQLab", color: "#2A2A28" },
+  { id: "bootcamp", label: "Bootcamp", color: "#D3CFC3" },
+  { id: "volunteer", label: "Volunteer", color: "#5C5A54" },
 ];
 
 // DQLab courses, verifiable through DQLab's public certificate check.
 const dqlab = (id) => `https://academy.dqlab.id/Certificate_check/result/${id}`;
-export const courses = [
-  { title: "Python for Data Professional Beginner, Part 2", date: "Nov 2026", link: dqlab("DQLABINTP1JTPMHS") },
-  { title: "Python for Data Professional Beginner, Part 1", date: "Sep 2026", link: dqlab("DQLABINTP1PNHEBP") },
-  { title: "Guide to Learn Python with AI", date: "Sep 2026", link: dqlab("DQLABAI001FFARQN") },
-  { title: "Python Fundamental for Data Science", date: "May 2026", link: dqlab("DQLABINTP1HDUKBC") },
+
+export const certificates = [
+  { category: "dqlab", title: "Python for Data Professional Beginner, Part 2", issuer: "DQLab", date: "Nov 2026", link: dqlab("DQLABINTP1JTPMHS") },
+  { category: "dqlab", title: "Python for Data Professional Beginner, Part 1", issuer: "DQLab", date: "Sep 2026", link: dqlab("DQLABINTP1PNHEBP") },
+  { category: "dqlab", title: "Guide to Learn Python with AI", issuer: "DQLab", date: "Sep 2026", link: dqlab("DQLABAI001FFARQN") },
+  { category: "dqlab", title: "Python Fundamental for Data Science", issuer: "DQLab", date: "May 2026", link: dqlab("DQLABINTP1HDUKBC") },
+  { category: "bootcamp", title: "Data Science Mini Bootcamp", issuer: "BCC FILKOM UB", date: "2024", image: DSMBC },
+  { category: "volunteer", title: "Volunteer HOLOGY 7.0", issuer: "FILKOM UB", date: "2024", image: Hology },
 ];
 
 export const education = [
