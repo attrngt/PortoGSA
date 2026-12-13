@@ -1,23 +1,23 @@
+import { useState } from "react";
 import Folder from "./Folder";
+import CertificateLightbox from "./CertificateLightbox";
 import { certificateCategories, certificates } from "../data";
 
 /*
-  One React Bits Folder per certificate category (categories live in data.js).
-  Matte, no glass, in the page palette. Pictures of certificates zoom in on
-  click; DQLab entries have no picture, so they show as a document card and
-  open DQLab's verification page instead.
+  One React Bits Folder per certificate category (categories live in data.js,
+  how to add more is in instruction.md). Matte, no glass, in the page palette.
+  Opening a folder spreads its certificates out; clicking one opens the
+  lightbox with the picture, details and the issuer's link when there is one.
 */
 const MAX_PER_FOLDER = 6;
 
 // A certificate without a picture is a small paper card with its real details.
 const CertCard = ({ c }) => (
-  <div className="h-full flex flex-col p-[9%] text-left text-ink">
-    <p className="text-[10px] font-semibold text-mute">{c.issuer}</p>
-    <p className="mt-1.5 font-display text-[12px] font-semibold leading-[1.15] tracking-tight">{c.title}</p>
-    <p className="mt-auto flex items-baseline justify-between text-[10px] text-mute">
-      <span>{c.date}</span>
-      {c.link && <span className="font-semibold text-ink underline underline-offset-2">Verify</span>}
-    </p>
+  // Text is sized to the card (cqw) because the folder is smaller on phones.
+  <div className="h-full flex flex-col p-[9%] text-left text-ink [container-type:inline-size]">
+    <p className="text-[8cqw] font-semibold text-mute">{c.issuer}</p>
+    <p className="mt-[4cqw] font-display text-[10cqw] font-semibold leading-[1.15] tracking-tight">{c.title}</p>
+    <p className="mt-auto text-[8cqw] text-mute">{c.date}</p>
   </div>
 );
 
@@ -31,51 +31,61 @@ const CertImage = ({ c }) => (
 
 const toItem = (c) => ({ ...c, image: undefined, content: c.image ? <CertImage c={c} /> : <CertCard c={c} /> });
 
-const openLink = (item) => {
-  if (item?.link) window.open(item.link, "_blank", "noopener");
-};
+// The spread is wider than the folder; on phones a smaller folder keeps it on screen.
+const narrowQuery = "(max-width: 639px)";
 
 const Certificates = () => {
+  const [view, setView] = useState(null); // { folder, index }
+  const [narrow] = useState(() => typeof window !== "undefined" && window.matchMedia(narrowQuery).matches);
+
   const folders = certificateCategories
     .map((cat) => ({ ...cat, items: certificates.filter((c) => c.category === cat.id).slice(0, MAX_PER_FOLDER) }))
     .filter((f) => f.items.length);
+  const open = view && folders.find((f) => f.id === view.folder);
 
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-8">
         <h3 className="text-sm font-semibold text-mute">Certificates</h3>
-        <p className="text-sm text-mute">Open a folder, then click a certificate to look closer or verify it.</p>
+        <p className="text-sm text-mute">Open a folder, then click a certificate to see it in full.</p>
       </div>
-      <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-3">
-        {folders.map((f) => {
-          const hasLinks = f.items.some((i) => i.link);
-          return (
-            <li key={f.id} className="flex flex-col items-center text-center">
-              <Folder
-                label={f.label}
-                items={f.items.map(toItem)}
-                variant="matte"
-                theme="light"
-                color={f.color}
-                paperColor="#FBFAF7"
-                tabPosition="left"
-                layout="stack"
-                zoomOnClick={!hasLinks}
-                onItemClick={hasLinks ? openLink : undefined}
-                draggable={false}
-                tilt={0.3}
-                bounce={0.25}
-                size={1.05}
-              />
-              <p className="mt-4 font-semibold">{f.label}</p>
-              <p className="text-sm text-mute">
-                {f.items.length} {f.items.length === 1 ? "certificate" : "certificates"}
-                {hasLinks ? ", verifiable" : ""}
-              </p>
-            </li>
-          );
-        })}
+      <ul className="grid gap-x-6 gap-y-16 sm:grid-cols-2 md:grid-cols-3 pt-10">
+        {folders.map((f) => (
+          <li key={f.id} className="relative flex flex-col items-center text-center hover:z-10 focus-within:z-10">
+            <Folder
+              label={f.label}
+              items={f.items.map(toItem)}
+              variant="matte"
+              theme="light"
+              color={f.color}
+              paperColor="#FBFAF7"
+              tabPosition="left"
+              layout="spread"
+              zoomOnClick={false}
+              onItemClick={(_, index) => setView({ folder: f.id, index })}
+              closeOnOutsideClick={!view}
+              draggable={false}
+              tilt={0.3}
+              bounce={0.25}
+              size={narrow ? 0.7 : 1}
+            />
+            <p className="mt-4 font-semibold">{f.label}</p>
+            <p className="text-sm text-mute">
+              {f.items.length} {f.items.length === 1 ? "certificate" : "certificates"}
+            </p>
+          </li>
+        ))}
       </ul>
+
+      {open && (
+        <CertificateLightbox
+          items={open.items}
+          index={view.index}
+          label={open.label}
+          onIndex={(index) => setView({ folder: open.id, index })}
+          onClose={() => setView(null)}
+        />
+      )}
     </div>
   );
 };

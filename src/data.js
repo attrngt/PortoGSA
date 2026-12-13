@@ -91,9 +91,13 @@ export const events = [
   A folder holds up to 6 certificates; extra ones are not shown, so split a
   full category in two (for example "dqlab-2").
 
-  Fields: title, issuer, date, and either `image` (an imported picture of the
-  certificate, zooms in on click) or `link` (a verification page, opens on click).
-  `color` is the folder colour.
+  Fields (see instruction.md for the full guide):
+  - category, title, issuer, date: required
+  - image: optional, an imported picture of the certificate
+  - link: optional, the issuer's verification or event page
+  - linkLabel: optional text for the link button (default "Verify")
+  - description: optional detail shown in the lightbox
+  An entry can have an image, a link, or both. `color` is the folder colour.
 */
 export const certificateCategories = [
   { id: "dqlab", label: "DQLab", color: "#2A2A28" },
@@ -103,12 +107,13 @@ export const certificateCategories = [
 
 // DQLab courses, verifiable through DQLab's public certificate check.
 const dqlab = (id) => `https://academy.dqlab.id/Certificate_check/result/${id}`;
+const verifyDqlab = "Verify on DQLab";
 
 export const certificates = [
-  { category: "dqlab", title: "Python for Data Professional Beginner, Part 2", issuer: "DQLab", date: "Nov 2026", link: dqlab("DQLABINTP1JTPMHS") },
-  { category: "dqlab", title: "Python for Data Professional Beginner, Part 1", issuer: "DQLab", date: "Sep 2026", link: dqlab("DQLABINTP1PNHEBP") },
-  { category: "dqlab", title: "Guide to Learn Python with AI", issuer: "DQLab", date: "Sep 2026", link: dqlab("DQLABAI001FFARQN") },
-  { category: "dqlab", title: "Python Fundamental for Data Science", issuer: "DQLab", date: "May 2026", link: dqlab("DQLABINTP1HDUKBC") },
+  { category: "dqlab", title: "Python for Data Professional Beginner, Part 2", issuer: "DQLab", date: "Nov 2026", link: dqlab("DQLABINTP1JTPMHS"), linkLabel: verifyDqlab },
+  { category: "dqlab", title: "Python for Data Professional Beginner, Part 1", issuer: "DQLab", date: "Sep 2026", link: dqlab("DQLABINTP1PNHEBP"), linkLabel: verifyDqlab },
+  { category: "dqlab", title: "Guide to Learn Python with AI", issuer: "DQLab", date: "Sep 2026", link: dqlab("DQLABAI001FFARQN"), linkLabel: verifyDqlab },
+  { category: "dqlab", title: "Python Fundamental for Data Science", issuer: "DQLab", date: "May 2026", link: dqlab("DQLABINTP1HDUKBC"), linkLabel: verifyDqlab },
   { category: "bootcamp", title: "Data Science Mini Bootcamp", issuer: "BCC FILKOM UB", date: "2024", image: DSMBC },
   { category: "volunteer", title: "Volunteer HOLOGY 7.0", issuer: "FILKOM UB", date: "2024", image: Hology },
 ];
